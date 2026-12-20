@@ -1,4 +1,4 @@
-namespace core;
+namespace language_rouge_core;
 
 import std;
 

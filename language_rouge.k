@@ -1,7 +1,7 @@
 namespace language_rouge;
 
 import std;
-import .internal.core;
+import .internal.language_rouge_core;
 
 struct RougeReport {
     ok:        bool = false,
@@ -34,5 +34,5 @@ fn compare_summary(cand: const i64[:], ref_toks: const i64[:]) -> RougeReport {
     }
     let p = (ov * 1.0) / (cand.len * 1.0);
     let r = (ov * 1.0) / (ref_toks.len * 1.0);
-    return RougeReport { ok: true, rc: 0, overlap: ov, precision: p, recall: r, f1: core::f1_from(p, r) };
+    return RougeReport { ok: true, rc: 0, overlap: ov, precision: p, recall: r, f1: language_rouge_core::f1_from(p, r) };
 }
