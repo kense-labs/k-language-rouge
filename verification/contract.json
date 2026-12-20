@@ -1,0 +1,8 @@
+{
+  "scope": "ROUGE-1 摘要重叠度评测器，计算多重集词袋精确率、召回率与 F1 得分并严格约束在 [0, 1]。",
+  "domain": "候选摘要与参考摘要长度及词袋重叠组合共 24 组状态。",
+  "mutant": [
+    "    if cand.len < 1 || ref_toks.len < 1 || cand.len > 32 || ref_toks.len > 32 {",
+    "    if cand.len < 1 || ref_toks.len < 1 || cand.len >= 32 || ref_toks.len > 32 {"
+  ]
+}
