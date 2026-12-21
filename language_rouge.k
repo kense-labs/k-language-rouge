@@ -12,12 +12,12 @@ struct RougeReport {
     f1:        f64  = 0.0,
 }
 
-fn rouge_diagnostic(rc: i64) -> const u8[:] {
+inline fn rouge_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "candidate and reference must have length in 1..32";
 }
 
-fn compare_summary(cand: const i64[:], ref_toks: const i64[:]) -> RougeReport {
+inline fn compare_summary(cand: const i64[:], ref_toks: const i64[:]) -> RougeReport {
     if cand.len < 1 || ref_toks.len < 1 || cand.len > 32 || ref_toks.len > 32 {
         return RougeReport { ok: false, rc: 1, .. };
     }
